@@ -34,6 +34,17 @@ return {
       },
       sources = {
         default = { "lsp", "path", "snippets", "buffer" },
+        per_filetype = {
+          lua = { inherit_defaults = true, "lazydev" },
+        },
+        providers = {
+          -- Neovim API completion from lazydev.nvim; ranked above lua_ls.
+          lazydev = {
+            name = "LazyDev",
+            module = "lazydev.integrations.blink",
+            score_offset = 100,
+          },
+        },
       },
       fuzzy = {
         implementation = "prefer_rust_with_warning",

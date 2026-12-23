@@ -12,6 +12,7 @@ local servers = {
   "bashls",
   "cssls",
   "emmet_ls",
+  "eslint", -- diagnostics/code actions; from vscode-langservers-extracted
   "html",
   "intelephense", -- general PHP
   "jsonls",

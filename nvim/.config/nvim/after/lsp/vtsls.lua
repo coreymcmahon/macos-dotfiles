@@ -19,10 +19,8 @@ end
 local filetypes = {
   "javascript",
   "javascriptreact",
-  "javascript.jsx",
   "typescript",
   "typescriptreact",
-  "typescript.tsx",
 }
 
 local global_plugins = {}

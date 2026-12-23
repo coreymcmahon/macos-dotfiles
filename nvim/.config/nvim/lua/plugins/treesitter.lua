@@ -99,6 +99,11 @@ return {
             return
           end
 
+          if vim.treesitter.query.get(lang, "folds") then
+            vim.wo.foldmethod = "expr"
+            vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+          end
+
           if not no_indent[ft] then
             vim.bo[ev.buf].indentexpr =
               "v:lua.require'nvim-treesitter'.indentexpr()"

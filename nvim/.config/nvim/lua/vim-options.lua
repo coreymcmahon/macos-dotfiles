@@ -69,7 +69,13 @@ opt.winminwidth = 5 -- Minimum window width
 opt.wrap = false -- Disable line wrap
 
 opt.smoothscroll = true
+-- Folding falls back to indent; buffers with a treesitter parser switch to
+-- treesitter folds in lua/plugins/treesitter.lua. Empty foldtext keeps the
+-- folded line's own syntax highlighting.
 opt.foldmethod = "indent"
+opt.foldtext = ""
+
+opt.winborder = "rounded" -- Border on every floating window (hover, signature, diagnostics)
 
 -- Fix markdown indentation settings
 vim.g.markdown_recommended_style = 0

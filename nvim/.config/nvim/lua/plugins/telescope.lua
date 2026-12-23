@@ -32,13 +32,13 @@ return {
           },
           file_ignore_patterns = {
             "node_modules",
-            ".git/",
+            "%.git/",
             "vendor/",
             "%.lock",
             "__pycache__",
             "dist/",
             "build/",
-            "*.min.js",
+            "%.min%.js$",
           },
           vimgrep_arguments = {
             "rg",

@@ -4,7 +4,9 @@ return {
     name = "catppuccin",
     priority = 1000,
     config = function()
-      vim.g.catppuccin_flavour = "macchiato" -- latte, frappe, macchiato, mocha
+      require("catppuccin").setup({
+        flavour = "mocha", -- matches ghostty/.config/ghostty/config
+      })
       vim.cmd.colorscheme("catppuccin")
     end,
   },
