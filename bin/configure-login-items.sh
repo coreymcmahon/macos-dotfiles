@@ -10,6 +10,7 @@ APPS=(
     "/Applications/Dropbox.app"
     "/Applications/Herd.app"
     "/Applications/DBngin.app"
+    "/Applications/Spotify.app"
 )
 
 for app in "${APPS[@]}"; do
