@@ -8,7 +8,7 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 DOTFILES_DIR="$(dirname "$SCRIPT_DIR")"
 
 # Packages to stow
-PACKAGES=(aerospace ghostty git nvim scripts starship tmux zsh)
+PACKAGES=(aerospace claude ghostty git nvim scripts starship tmux zsh)
 
 DOTFILES_REAL="$(cd -P "$DOTFILES_DIR" && pwd)"
 BACKUP_DIR="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"

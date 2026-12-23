@@ -12,7 +12,7 @@ This is a macOS dotfiles repository managed with GNU Stow. Each top-level direct
 # Install everything, stow dotfiles, and configure sensible defaults
 ./install.sh
 
-# Or stow dotfiles manually (aerospace, ghostty, git, nvim, scripts, starship, tmux, zsh)
+# Or stow dotfiles manually (aerospace, claude, ghostty, git, nvim, scripts, starship, tmux, zsh)
 ./bin/stow.sh
 
 # Or stow individual packages
@@ -27,6 +27,7 @@ stow -D -t ~ ghostty
 Each directory follows Stow conventions - the internal structure mirrors where files should land relative to `~`:
 
 - `aerospace/` - AeroSpace tiling window manager config (`.config/aerospace/`)
+- `claude/` - Claude Code user config (`.claude/settings.json`, global `.claude/CLAUDE.md`, `statusline.sh`). `~/.claude` stays a real directory (Claude Code keeps sessions and state there), so only these files are linked. `settings.json` is a symlink, so `/config` changes and "always allow" approvals show up in `git diff`
 - `ghostty/` - Ghostty terminal config (`.config/ghostty/`), Catppuccin Mocha to match Neovim
 - `git/` - Git config (`.gitconfig`) and global ignore (`.config/git/ignore`)
 - `nvim/` - Neovim configuration (`.config/nvim/`) - see the Neovim section below
