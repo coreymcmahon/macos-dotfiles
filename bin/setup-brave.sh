@@ -2,7 +2,11 @@
 set -euo pipefail
 
 ##
-# Disables AI, Crypto, Rewards, VPN, News and applies consistent settings across all profiles for Brave Browser on macOS
+# Disables AI, crypto (Rewards, Wallet, Web3 DNS), VPN, News, ads and telemetry, and applies
+# consistent settings across all profiles for Brave Browser on macOS.
+#
+# Policy and preference names were checked against Brave 1.101 (Chromium 159). Brave renames
+# and drops these between releases: after an update, check brave://policy for "Unknown policy".
 
 BRAVE_DIR="$HOME/Library/Application Support/BraveSoftware/Brave-Browser"
 MANAGED_PREFS_DIR="/Library/Managed Preferences"
@@ -73,6 +77,10 @@ sudo tee "$POLICY_FILE" > /dev/null << 'PLIST'
     <key>BraveWalletDisabled</key>
     <true/>
 
+    <!-- IPFS (Web3 content addressing) -->
+    <key>IPFSEnabled</key>
+    <false/>
+
     <!-- Brave VPN -->
     <key>BraveVPNDisabled</key>
     <true/>
@@ -125,8 +133,19 @@ sudo tee "$POLICY_FILE" > /dev/null << 'PLIST'
 
     <!-- === TELEMETRY === -->
 
-    <!-- Disable Safe Browsing extended reporting (keeps protection, disables telemetry) -->
-    <key>SafeBrowsingExtendedReportingEnabled</key>
+    <!-- Safe Browsing stays on (standard protection); turn off the extras that send data.
+         SafeBrowsingExtendedReportingEnabled was removed upstream, so it is not set here. -->
+    <key>SafeBrowsingSurveysEnabled</key>
+    <false/>
+
+    <key>SafeBrowsingDeepScanningEnabled</key>
+    <false/>
+
+    <!-- Feedback surveys and network error reports (Domain Reliability) -->
+    <key>FeedbackSurveysEnabled</key>
+    <false/>
+
+    <key>DomainReliabilityAllowed</key>
     <false/>
 
     <!-- Disable metrics/usage reporting -->
@@ -171,12 +190,6 @@ sudo tee "$POLICY_FILE" > /dev/null << 'PLIST'
     <key>RemoteAccessHostFirewallTraversal</key>
     <false/>
 
-    <!-- === PERFORMANCE === -->
-
-    <!-- Disable background mode (Brave fully quits when closed) -->
-    <key>BackgroundModeEnabled</key>
-    <false/>
-
 
     <!-- === POWER USER === -->
 
@@ -218,30 +231,46 @@ patch_profile() {
         # === TOOLBAR CLEANUP ===
         .brave.ai_chat.show_toolbar_button = false |
         .brave.wallet.show_wallet_icon_on_toolbar = false |
-        .brave.rewards.show_button = false |
+        .brave.rewards.show_brave_rewards_button_in_location_bar = false |
         .brave.brave_vpn.show_button = false |
-        .brave.sidebar.sidebar_show_option = 0 |
+        .brave.today.should_show_toolbar_button = false |
+
+        # Sidebar: 0 = always, 1 = on mouse over, 3 = never (2 is a removed option)
+        .brave.sidebar.sidebar_show_option = 3 |
 
         # === NEW TAB PAGE CLEANUP ===
-        .brave.new_tab_page.show_brave_today = false |
+        .brave.new_tab_page.show_brave_news = false |
         .brave.new_tab_page.show_background_image = false |
-        .brave.new_tab_page.show_sponsored_images = false |
+        .brave.new_tab_page.show_branded_background_image = false |
+        .brave.new_tab_page.show_sponsored_sites = false |
         .brave.new_tab_page.show_stats = false |
         .brave.new_tab_page.show_clock = true |
-        .brave.new_tab_page.show_top_sites = true |
-        .brave.today.show_on_ntp = false |
+        .brave.new_tab_page.show_rewards = false |
+        .brave.new_tab_page.show_brave_vpn = false |
+        .brave.new_tab_page.show_binance = false |
+        .brave.new_tab_page.show_gemini = false |
+        .ntp.shortcust_visible = true |
 
         # === DISABLE FEATURES ===
         .brave.ai_chat.enabled = false |
+        .brave.today.opted_in = false |
+
+        # === CRYPTO & ADS ===
         .brave.rewards.enabled = false |
-        .brave.wallet.default_wallet2 = 0 |
-        .brave.brave_news.show_on_ntp = false |
+        .brave.rewards.inline_tip_buttons_enabled = false |
+        .brave.brave_ads.enabled = false |
+        .brave.brave_ads.opted_in_to_search_result_ads = false |
+        .brave.brave_ads.should_allow_ads_subdivision_targeting = false |
+        # Wallet provider for web3 sites: 1 = none (0 is the deprecated "ask")
+        .brave.wallet.default_wallet2 = 1 |
+        .brave.wallet.default_solana_wallet = 1 |
+        .brave.wallet.default_cardano_wallet = 1 |
+        .brave.wallet.nft_discovery_enabled = false |
 
         # === POWER USER SETTINGS ===
         .omnibox.prevent_url_elisions = true |
         .enable_quic = true |
         .browser.show_home_button = false |
-        .browser.tabs.loadOnScrollAndMouseover = true |
 
         # === DEVELOPER SETTINGS ===
         .devtools.preferences.currentDockState = "\"undocked\"" |
@@ -253,13 +282,25 @@ patch_profile() {
         .autofill.credit_card_enabled = false |
         .autofill.profile_enabled = false |
         .webrtc.ip_handling_policy = "default_public_interface_only" |
-        .brave.omnibox.show_trending_searches = false |
 
         # === PERFORMANCE ===
         .performance_tuning.high_efficiency_mode.state = 2 |
         .net.network_prediction_options = 2
     ' "$prefs" > "$prefs.tmp" && mv "$prefs.tmp" "$prefs"
 }
+
+# Browser-wide preferences live in Local State, not in each profile
+if [[ -f "$LOCAL_STATE" ]]; then
+    log_info "Patching Local State..."
+    jq '
+        # Web3 domain resolution (.eth, .sol, .crypto): 1 = disabled
+        .brave.ens.resolve_method = 1 |
+        .brave.ens.offchain_resolve_method = 1 |
+        .brave.sns.resolve_method = 1 |
+        .brave.unstoppable_domains.resolve_method = 1 |
+        .brave.ipfs.resolve_method = 1
+    ' "$LOCAL_STATE" > "$LOCAL_STATE.tmp" && mv "$LOCAL_STATE.tmp" "$LOCAL_STATE"
+fi
 
 log_info "Patching per-profile preferences..."
 
