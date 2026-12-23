@@ -9,6 +9,16 @@ typeset -U path PATH
 # Homebrew on Apple Silicon. Intel's /usr/local/bin is on PATH by default.
 path=(/opt/homebrew/bin(N/) /opt/homebrew/sbin(N/) $path)
 
+# Intelbrew (https://intelbrew.sh): Homebrew dropped Intel, so brew there runs
+# from these forks. The installer writes this to ~/.zshenv itself, but stowing
+# replaces that file with this one, so it has to live here. Keep in sync with
+# load_intelbrew_env in bin/homebrew.sh.
+if [[ $CPUTYPE == x86_64 ]]; then
+    export HOMEBREW_NO_INSTALL_FROM_API=1
+    export HOMEBREW_CORE_GIT_REMOTE="https://github.com/d4rkwyng/intelbrew-core"
+    export HOMEBREW_BREW_GIT_REMOTE="https://github.com/d4rkwyng/brew"
+fi
+
 export PATH="$HOME/.local/bin:$PATH"
 
 # Composer global binaries (laravel-lsp, etc)

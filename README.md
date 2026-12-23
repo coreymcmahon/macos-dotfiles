@@ -22,6 +22,7 @@ Stay at the machine while it runs:
 
 - The script pauses for Laravel Herd's setup wizard - finish it, then press Enter.
 - Homebrew and the hostname step ask for your password.
+- On Intel, Homebrew comes from [Intelbrew](https://intelbrew.sh), whose installer lists its changes and asks you to type `yes`.
 - macOS asks to let your terminal control System Events - allow it, or the login items step fails and stops the script.
 
 ## Post-Installation

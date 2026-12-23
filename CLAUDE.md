@@ -45,6 +45,7 @@ Each directory follows Stow conventions - the internal structure mirrors where f
 - Docker is provided by OrbStack - don't add the Docker Desktop cask
 - Global npm packages live in `bin/npm-globals.txt`, installed by `setup-mise.sh`
 - Homebrew packages are declared in `bin/Brewfile`
+- Homebrew's installer refuses to run on Intel, so `bin/homebrew.sh` installs [Intelbrew](https://intelbrew.sh) there instead: a fork at `/usr/local`, still run as `brew`, with casks enabled via `--casks`. It needs three `HOMEBREW_*` exports, which `zsh/.zshenv` sets on Intel (stowing would otherwise drop the copy its installer writes to `~/.zshenv`)
 - Homebrew no longer builds bottles for Intel, so the Brewfile's `Hardware::CPU.arm?` block (`gh`, `git`, `lua-language-server`, `mise`, `neovim`, `starship`, `stylua`, `tmux`) is Apple Silicon only. On Intel, `setup-mise.sh` installs prebuilt binaries of those via Mise (`INTEL_TOOLS`), Mise itself from its own installer, and `git` from the Xcode Command Line Tools. Keep the two lists in sync
 - AeroSpace uses vim-style navigation (alt+hjkl) with workspaces 1-9 on main monitor and A-Z on secondary
 
