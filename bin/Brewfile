@@ -30,7 +30,6 @@ end
 
 cask "1password"
 cask "nikitabobko/tap/aerospace"
-cask "alacritty"
 cask "brave-browser"
 cask "claude"
 cask "claude-code"

@@ -12,14 +12,14 @@ This is a macOS dotfiles repository managed with GNU Stow. Each top-level direct
 # Install everything, stow dotfiles, and configure sensible defaults
 ./install.sh
 
-# Or stow dotfiles manually (aerospace, alacritty, git, nvim, scripts, starship, tmux, zsh)
+# Or stow dotfiles manually (aerospace, ghostty, git, nvim, scripts, starship, tmux, zsh)
 ./bin/stow.sh
 
 # Or stow individual packages
-stow -t ~ alacritty
+stow -t ~ ghostty
 
 # Remove a symlinked package
-stow -D -t ~ alacritty
+stow -D -t ~ ghostty
 ```
 
 ## Structure
@@ -27,7 +27,7 @@ stow -D -t ~ alacritty
 Each directory follows Stow conventions - the internal structure mirrors where files should land relative to `~`:
 
 - `aerospace/` - AeroSpace tiling window manager config (`.config/aerospace/`)
-- `alacritty/` - Alacritty terminal config (`.config/alacritty/`)
+- `ghostty/` - Ghostty terminal config (`.config/ghostty/`), Catppuccin Mocha to match Neovim
 - `git/` - Git config (`.gitconfig`) and global ignore (`.config/git/ignore`)
 - `nvim/` - Neovim configuration (`.config/nvim/`) - see the Neovim section below
 - `scripts/` - personal scripts (`.local/bin/`)

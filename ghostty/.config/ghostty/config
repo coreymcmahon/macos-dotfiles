@@ -1,0 +1,36 @@
+# Ghostty config - see `ghostty +show-config --default --docs` for every option
+
+# Font
+font-family = "JetBrainsMono Nerd Font Mono"
+font-size = 13
+
+# Colour scheme - matches Neovim (catppuccin mocha); bundled with Ghostty
+theme = "Catppuccin Mocha"
+
+# Window
+window-padding-x = 10
+window-padding-y = 8
+window-padding-balance = true
+macos-titlebar-style = hidden
+maximize = true
+window-save-state = always
+confirm-close-surface = false
+
+# Keyboard: both Option keys send Alt, for alt- bindings in nvim, tmux and the shell
+macos-option-as-alt = true
+
+# Mouse & clipboard
+mouse-hide-while-typing = true
+copy-on-select = clipboard
+clipboard-paste-protection = true
+
+# Cursor
+cursor-style = block
+cursor-style-blink = false
+
+# Shell integration: don't let it override the cursor shape set by nvim, and
+# install Ghostty's terminfo on SSH hosts (falls back to xterm-256color)
+shell-integration-features = no-cursor,ssh-env,ssh-terminfo
+
+# Scrollback (bytes)
+scrollback-limit = 50000000

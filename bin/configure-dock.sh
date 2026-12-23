@@ -6,7 +6,7 @@ set -euo pipefail
 
 APPS=(
     "AeroSpace"
-    "Alacritty"
+    "Ghostty"
     "Brave Browser"
     "Obsidian"
     "Slack"
